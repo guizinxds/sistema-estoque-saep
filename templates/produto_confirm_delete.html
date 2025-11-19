@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Confirmar Exclusão</h2>
+<p>Deseja excluir {{ produto.nome }}?</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Sim, Excluir</button>
+    <a href="{% url 'produto_list' %}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}

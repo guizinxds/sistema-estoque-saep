@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container text-center">
+    <h1 class="mb-4">Sistema de Controle de Estoque</h1>
+
+    {% if produtos_baixo_estoque %}
+    <div class="alert alert-danger text-start shadow-sm" role="alert">
+        <h4 class="alert-heading"><i class="bi bi-exclamation-triangle-fill"></i> Atenção: Estoque Baixo!</h4>
+        <hr>
+        <p class="mb-0">Os seguintes produtos estão abaixo do nível mínimo:</p>
+        <ul class="mt-2 mb-0">
+            {% for p in produtos_baixo_estoque %}
+            <li>
+                <strong>{{ p.nome }}</strong> 
+                — Atual: <span class="badge bg-danger">{{ p.quantidade }}</span> 
+                (Mínimo: {{ p.quantidade_minima }})
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% else %}
+    <div class="alert alert-success shadow-sm">
+        Tudo certo! Nenhum produto com estoque crítico.
+    </div>
+    {% endif %}
+    <div class="mt-5 d-grid gap-3 col-md-6 mx-auto">
+        <a href="{% url 'produto_list' %}" class="btn btn-lg btn-primary">
+            Cadastro de Produtos
+        </a>
+        <a href="{% url 'gestao_estoque' %}" class="btn btn-lg btn-warning text-dark">
+            Gestão de Estoque (Entrada/Saída)
+        </a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Produtos</h2>
+<form method="get" class="mb-3 d-flex">
+    <input type="text" name="q" class="form-control me-2" placeholder="Buscar...">
+    <button type="submit" class="btn btn-secondary">Buscar</button>
+</form>
+<a href="{% url 'produto_create' %}" class="btn btn-success mb-3">Novo Produto</a>
+<table class="table table-bordered">
+    <thead><tr><th>Código</th><th>Nome</th><th>Fabr.</th><th>Preço</th><th>Qtd</th><th>Ações</th></tr></thead>
+    <tbody>
+        {% for p in produtos %}
+        <tr>
+            <td>{{ p.codigo }}</td>
+            <td>{{ p.nome }}</td>
+            <td>{{ p.fabricante }}</td>
+            <td>R$ {{ p.preco }}</td>
+            <td>{{ p.quantidade }}</td>
+            <td>
+                <a href="{% url 'produto_update' p.id %}" class="btn btn-sm btn-warning">Editar</a>
+                <a href="{% url 'produto_delete' p.id %}" class="btn btn-sm btn-danger">Excluir</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<a href="{% url 'home' %}">Voltar</a>
+{% endblock %}
